@@ -13,10 +13,15 @@ function Form({ addOrUpdateItem, itemToEdit }) {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (inputValue.trim()) {
-      addOrUpdateItem(inputValue);
-      setInputValue("");
+    
+    // VALIDACIÓN: Comprueba si el texto está vacío o tiene puros espacios
+    if (!inputValue.trim()) {
+      alert("⚠️ No puedes agregar un elemento vacío. Por favor, escribe algo válido.");
+      return; // El "return" detiene la función aquí para que no guarde nada
     }
+
+    addOrUpdateItem(inputValue);
+    setInputValue("");
   };
 
   return (
